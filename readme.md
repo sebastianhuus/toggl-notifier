@@ -1,6 +1,6 @@
 # toggl-notifier
 
-Compares Toggl Track data for today with Google Calendar and sends an email if you've logged less hours than planned. 
+Compares Toggl time (Toggl Track, or the new Toggl when `TOGGL_FOCUS_API_KEY` is set) for today with Google Calendar and sends an email if you've logged less hours than planned. 
 
 The project is quite tailored but essentially allows the following workflow:
 1. User logs in with Google account, grants read access to Google Calendar (emails are sent through Resend)
