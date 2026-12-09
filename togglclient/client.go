@@ -40,10 +40,17 @@ type Client struct {
 	token       string
 	workspaceID int64
 	projectID   int64
+	orgID       int64 // Focus API only
+	focus       bool  // true when TOGGL_FOCUS_API_KEY selected the new Toggl API
 	http        *http.Client
 }
 
+// New returns a client for the new Toggl (Focus API) when TOGGL_FOCUS_API_KEY is
+// set, otherwise for Toggl Track.
 func New() (*Client, error) {
+	if key := os.Getenv("TOGGL_FOCUS_API_KEY"); key != "" {
+		return newFocus(key)
+	}
 	token := os.Getenv("TOGGL_API_TOKEN")
 	if token == "" {
 		return nil, fmt.Errorf("TOGGL_API_TOKEN is not set")
@@ -83,6 +90,9 @@ func (c *Client) EntriesForRange(ctx context.Context, startDay, endDay time.Time
 }
 
 func (c *Client) entriesBetween(ctx context.Context, start, end time.Time) ([]TimeEntry, error) {
+	if c.focus {
+		return c.focusEntriesBetween(ctx, start, end)
+	}
 	params := url.Values{}
 	params.Set("start_date", start.Format(time.RFC3339))
 	params.Set("end_date", end.Format(time.RFC3339))
