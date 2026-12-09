@@ -42,4 +42,4 @@ Every endpoint except `google_auth` / `google_callback` requires `Authorization:
 - Timezone is hard-coded to `Europe/Oslo` in every handler and in `cronjob/client.go`, with `_ "time/tzdata"` imported because Vercel's runtime has no zoneinfo. Keep new handlers consistent with this.
 - `togglclient` is the live Toggl client. `toggl/` is an unused older copy (nothing imports it).
 - Toggl returns a negative duration for a running entry; `togglclient` already handles this by computing elapsed time.
-- Version control in this checkout is GitButler (`gitbutler/workspace` branch); use the `but` skill instead of raw `git` write commands.
+- Version control is plain git. Do agent work on a feature branch in a git worktree (`git worktree add ../toggl-notifier-<name> -b <name>`), not directly on `main`; changes land via pull request.
